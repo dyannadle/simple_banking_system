@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Banking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="toast-container"></div>
+
+    <div id="app" class="app-container">
+        <!-- Auth Screen (Login / Signup) -->
+        <main id="auth-screen" class="view active">
+            <div class="glass-card auth-card">
+                <div class="logo-container">
+                    <div class="logo-icon">SB</div>
+                    <h2>Simple Banking</h2>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchAuthTab('signup')">Create Account</button>
+                </div>
+
+                <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label for="login-id">Account Number</label>
+                        <input type="number" id="login-id" required placeholder="e.g. 1">
+                    </div>
+                    <div class="input-group">
+                        <label for="login-pin">4-Digit PIN</label>
+                        <input type="password" id="login-pin" required pattern="\d{4}" placeholder="0000">
+                    </div>
+                    <button type="submit" class="primary-btn">Sign In</button>
+                </form>
+
+                <form id="signup-form" class="auth-form" onsubmit="handleSignup(event)">
+                    <div class="input-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-balance">Initial Deposit (₹)</label>
+                        <input type="number" id="signup-balance" step="0.01" min="0" required placeholder="500.00">
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-pin">4-Digit PIN</label>
+                        <input type="password" id="signup-pin" required pattern="\d{4}" placeholder="0000">
+                    </div>
+                    <button type="submit" class="primary-btn">Create Account</button>
+                </form>
+            </div>
+        </main>
+
+        <!-- Dashboard Screen -->
+        <main id="dashboard-screen" class="view">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Welcome, <span id="user-name">User</span>!</h1>
+                    <p class="account-subtitle">Account #<span id="user-id"></span></p>
+                </div>
+                <button onclick="logout()" class="outline-btn">Logout</button>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Balance Card -->
+                <div class="glass-card balance-card">
+                    <h3>Current Balance</h3>
+                    <div class="balance-amount">₹<span id="balance-display">0.00</span></div>
+                    <button onclick="refreshDashboard()" class="text-btn">Refresh Balance</button>
+                </div>
+
+                <!-- Action Cards -->
+                <div class="glass-card action-card">
+                    <h3>Make a Deposit</h3>
+                    <form onsubmit="handleDeposit(event)">
+                        <div class="input-group">
+                            <input type="number" id="deposit-amount" step="0.01" min="0.01" required
+                                placeholder="Amount to deposit">
+                        </div>
+                        <button type="submit" class="success-btn">Deposit Funds</button>
+                    </form>
+                </div>
+
+                <div class="glass-card action-card">
+                    <h3>Make a Withdrawal</h3>
+                    <form onsubmit="handleWithdraw(event)">
+                        <div class="input-group">
+                            <input type="number" id="withdraw-amount" step="0.01" min="0.01" required
+                                placeholder="Amount to withdraw">
+                        </div>
+                        <button type="submit" class="warning-btn">Withdraw Funds</button>
+                    </form>
+                </div>
+
+                <!-- History Table -->
+                <div class="glass-card history-card">
+                    <h3>Transaction History</h3>
+                    <div class="table-container">
+                        <table id="history-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                        <div id="no-history-msg" class="empty-state">No transactions found.</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
