@@ -1,63 +1,68 @@
 # Simple Banking System
 
-A simple banking application built with Java, allowing users to manage accounts and perform basic banking transactions.
+A modern, full-stack simple banking web application built with Java, allowing users to seamlessly manage accounts and perform basic banking operations through a beautiful user interface.
 
-## Features
+## ✨ Features
 
-- **Account Management**: Create and manage bank accounts.
-- **Transactions**: Perform deposits, withdrawals, and balance inquiries.
-- **Transaction History**: View history of transactions (implied by TransactionDAO).
-- **Data Persistence**: Uses H2 Database for storing account and transaction data.
+- **Pristine Web UI**: A beautiful, modern Single-Page Application (SPA) utilizing a glassmorphism design system, dark mode, and sleek animations.
+- **REST API Backend**: Powered by Javalin to expose banking services securely over HTTP.
+- **Account Management**: Create and manage bank accounts with initial deposits and 4-digit PIN authentication.
+- **Banking Operations**: Securely perform deposits, withdrawals, and balance inquiries.
+- **Transaction History**: View a real-time table of past transactions, properly recording time and operation types.
+- **Data Persistence**: Uses an embedded H2 Database for lightweight and reliable data storage.
+- **Localized Currency**: All financial interactions use the Indian Rupee (₹).
 
-## Technologies Used
+## 🚀 Technologies Used
 
-- **Java 17**: Core programming language.
-- **Maven**: Dependency management and build tool.
-- **H2 Database**: Lightweight, embedded relational database.
+- **Backend**: Java 17, Javalin (REST API Framework)
+- **Frontend**: Vanilla HTML5, CSS3 (Custom Variables, Flexbox/Grid), JavaScript (Fetch API for SPA interaction)
+- **Database**: H2 Database (Lightweight, embedded relational database)
+- **Build Tool**: Maven
 
-## Prerequisites
+## 📋 Prerequisites
 
-- Java Development Kit (JDK) 17 or higher.
-- Maven 3.6.0 or higher (optional if using an IDE with Maven support).
+- Java Development Kit (JDK) 17 or higher
+- Maven 3.6.0 or higher
 
-## Setup and Installation
+## 🛠 Setup and Installation
 
-1.  **Clone the repository** (if applicable):
-    ```bash
-    git clone <repository-url>
-    cd simple-banking-system
-    ```
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd simple-banking-system
+   ```
 
-2.  **Build the project**:
-    ```bash
-    mvn clean install
-    ```
+2. **Build the project**:
+   ```bash
+   mvn clean package
+   ```
 
-3.  **Run the application**:
-    Navigate to the project root and run:
-    ```bash
-    mvn exec:java -Dexec.mainClass="com.banking.Main"
-    ```
-    *Note: Adjust the main class path if `com.banking.Main` is not the exact entry point.*
+3. **Run the application**:
+   Start the compiled executable JAR file:
+   ```bash
+   java -jar target/simple-banking-system-1.0-SNAPSHOT.jar
+   ```
 
-## Usage
+4. **Access the Web Interface**:
+   Open your preferred web browser and navigate to:
+   [http://localhost:7070](http://localhost:7070)
 
-Follow the on-screen prompts to navigate through the banking system options.
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 simple_banking_system/
 ├── src/
 │   ├── main/
-│   │   ├── java/
-│   │   │   └── com/
-│   │   │       └── banking/
-│   │   │           ├── dao/          # Data Access Objects
-│   │   │           ├── model/        # Data Models (Account, Transaction)
-│   │   │           ├── service/      # Business Logic
-│   │   │           └── Main.java     # Entry Point
+│   │   ├── java/com/banking/
+│   │   │   ├── config/       # Database initialization
+│   │   │   ├── controller/   # Javalin REST API Controller
+│   │   │   ├── dao/          # Data Access Objects (H2 SQL queries)
+│   │   │   ├── model/        # Data Models (Account, Transaction)
+│   │   │   ├── service/      # Core Business Logic
+│   │   │   └── Main.java     # Application Entry Point & Server Setup
 │   │   └── resources/
-├── pom.xml                           # Maven Configuration
+│   │       ├── public/       # Static web assets (index.html, styles.css, app.js)
+│   │       └── schema.sql    # Database table schemas
+├── pom.xml                   # Maven dependencies & build configuration
 └── README.md
 ```
